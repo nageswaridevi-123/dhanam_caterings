@@ -1,0 +1,128 @@
+{% extends 'catering/base.html' %}
+{% load static %}
+{% block title %}Contact Us - Dhanam Catering{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container text-center text-white position-relative">
+        <h1 class="page-header-title">Contact Us</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item active text-white">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-5">
+                <p class="section-tagline"><i class="fas fa-phone text-warning me-2"></i>Get In Touch</p>
+                <h2 class="section-title mb-4">Let's <span class="text-warning">Talk</span></h2>
+
+                <div class="contact-info-card mb-3 p-3 d-flex align-items-center">
+                    <div class="contact-icon-wrap me-3"><i class="fas fa-map-marker-alt text-warning fa-lg"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Address</h6>
+                        <p class="text-muted small mb-0">Mahaliyamman Kovil SouthStreet, Anaimalai, Pollachi, Coimbatore, Tamil Nadu – 642104</p>
+                    </div>
+                </div>
+                <div class="contact-info-card mb-3 p-3 d-flex align-items-center">
+                    <div class="contact-icon-wrap me-3"><i class="fas fa-phone text-warning fa-lg"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Phone</h6>
+                        <a href="tel:+919865449291" class="text-muted small">+91 9865449291</a>
+                    </div>
+                </div>
+                <div class="contact-info-card mb-3 p-3 d-flex align-items-center">
+                    <div class="contact-icon-wrap me-3"><i class="fas fa-envelope text-warning fa-lg"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Email</h6>
+                        <a href="mailto:dhanamcaterings@gmail.com" class="text-muted small">dhanamcatering@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-info-card mb-4 p-3 d-flex align-items-center">
+                    <div class="contact-icon-wrap me-3"><i class="fas fa-clock text-warning fa-lg"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Working Hours</h6>
+                        <p class="text-muted small mb-0">Monday – Sunday: 24/7 </p>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <h6 class="fw-bold mb-3">Connect With Us</h6>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" class="social-icon instagram me-2"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/916380543532" target="_blank" class="social-icon whatsapp me-2"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com" target="_blank" class="social-icon youtube me-2"><i class="fab fa-youtube"></i></a>
+                    <a href="https://facebook.com" target="_blank" class="social-icon facebook me-2"><i class="fab fa-facebook-f"></i></a>
+                </div>
+
+                <!-- WhatsApp CTA -->
+                <a href="https://wa.me/916380543532?text=Hello%20Dhanam%20Caterings%2C%20I%20need%20catering%20services"
+                   target="_blank" class="btn btn-success btn-lg w-100 mt-4 fw-bold">
+                    <i class="fab fa-whatsapp me-2 fa-lg"></i>Chat on WhatsApp
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="contact-form-card p-5 rounded-4 shadow">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-paper-plane text-warning me-2"></i>Send Us a Message</h4>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Your Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Address *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number</label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Subject *</label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}<div class="text-danger small">{{ form.subject.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Message *</label>
+                                {{ form.message }}
+                                {% if form.message.errors %}<div class="text-danger small">{{ form.message.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Map -->
+        <div class="mt-5">
+            <h5 class="fw-bold mb-3"><i class="fas fa-map-marked-alt text-warning me-2"></i>Find Us</h5>
+            <div class="map-container rounded-4 overflow-hidden shadow">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125322.70244694085!2d76.89421978359375!3d11.016844399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f971cb5%3A0x2fc1c81e183ed282!2sCoimbatore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

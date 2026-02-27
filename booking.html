@@ -1,0 +1,147 @@
+{% extends 'catering/base.html' %}
+{% load static %}
+{% block title %}Book an Event - Dhanam Caterings{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container text-center text-white position-relative">
+        <h1 class="page-header-title">Book an Event</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item active text-white">Booking</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="booking-card p-5 shadow-lg rounded-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-calendar-check fa-3x text-warning mb-3"></i>
+                        <h3 class="fw-bold">Reserve Your Date</h3>
+                        <p class="text-muted">Fill in the details below. We'll confirm your booking within 24 hours.</p>
+                    </div>
+
+                    <!-- Quick Availability Check -->
+                    <div class="availability-quick-check mb-4 p-3 bg-light rounded-3">
+                        <h6 class="fw-bold mb-2"><i class="fas fa-search text-warning me-2"></i>Check Date Availability First</h6>
+                        <div class="input-group">
+                            <input type="date" id="quickCheckDate" class="form-control"
+                                   min="{% now 'Y-m-d' %}">
+                            <button class="btn btn-warning fw-bold" onclick="quickCheck()">Check</button>
+                        </div>
+                        <div id="quickCheckResult" class="mt-2"></div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Full Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}<div class="text-danger small">{{ form.name.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email *</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Phone Number *</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<div class="text-danger small">{{ form.phone.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Event Type *</label>
+                                {{ form.event_type }}
+                                {% if form.event_type.errors %}<div class="text-danger small">{{ form.event_type.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Event Date *</label>
+                                {{ form.event_date }}
+                                {% if form.event_date.errors %}<div class="text-danger small">{{ form.event_date.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Number of Guests *</label>
+                                {{ form.guest_count }}
+                                {% if form.guest_count.errors %}<div class="text-danger small">{{ form.guest_count.errors|join:", " }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Venue Address</label>
+                                {{ form.venue }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Special Requirements</label>
+                                {{ form.message }}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Booking Request
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact sidebar -->
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="booking-sidebar p-4 rounded-4 bg-light">
+                    <h5 class="fw-bold mb-4"><i class="fas fa-info-circle text-warning me-2"></i>Quick Contact</h5>
+                    <div class="d-grid gap-3">
+                        <a href="tel:+919876543210" class="btn btn-outline-success fw-bold">
+                            <i class="fas fa-phone me-2"></i>+91 98765 43210
+                        </a>
+                        <a href="https://wa.me/919876543210?text=I%20want%20to%20book%20an%20event" target="_blank" class="btn btn-success fw-bold">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Us
+                        </a>
+                        <a href="mailto:dhanamcaterings@gmail.com" class="btn btn-outline-primary fw-bold">
+                            <i class="fas fa-envelope me-2"></i>Email Us
+                        </a>
+                    </div>
+                    <hr>
+                    <h6 class="fw-bold">Working Hours</h6>
+                    <p class="text-muted small mb-0"><i class="fas fa-clock text-warning me-2"></i>Mon – Sun: 8:00 AM – 9:00 PM</p>
+                    <hr>
+                    <h6 class="fw-bold">Our Policy</h6>
+                    <ul class="text-muted small">
+                        <li>Booking confirmed after 50% advance payment</li>
+                        <li>Cancellation 7 days before event for refund</li>
+                        <li>Final guest count 3 days before event</li>
+                        <li>We handle all setup and cleanup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function quickCheck() {
+    const date = document.getElementById('quickCheckDate').value;
+    const result = document.getElementById('quickCheckResult');
+    if (!date) { result.innerHTML = '<span class="text-warning small">Please pick a date.</span>'; return; }
+    result.innerHTML = '<span class="text-muted small">Checking...</span>';
+    fetch(`/check-availability/?date=${date}`)
+        .then(r => r.json())
+        .then(data => {
+            result.innerHTML = data.available
+                ? `<span class="text-success fw-bold">${data.message}</span>`
+                : `<span class="text-danger fw-bold">${data.message}</span>`;
+            // Auto-fill date in booking form if available
+            if (data.available) {
+                document.getElementById('id_event_date').value = date;
+            }
+        });
+}
+</script>
+{% endblock %}

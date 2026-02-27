@@ -1,0 +1,59 @@
+{% extends 'catering/base.html' %}
+{% load static %}
+{% block title %}Testimonials - Dhanam Caterings{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container text-center text-white position-relative">
+        <h1 class="page-header-title">Client Testimonials</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item active text-white">Testimonials</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-quote-left text-warning me-2"></i>Happy Clients</p>
+            <h2 class="section-title">What Our <span class="text-warning">Clients Say</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for t in testimonials %}
+            <div class="col-lg-4 col-md-6">
+                <div class="testimonial-grid-card p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        {% if t.photo %}
+                        <img src="{{ t.photo.url }}" alt="{{ t.name }}" class="testimonial-photo-sm me-3">
+                        {% else %}
+                        <div class="testimonial-avatar-sm me-3">{{ t.name|first }}</div>
+                        {% endif %}
+                        <div>
+                            <h6 class="fw-bold mb-0">{{ t.name }}</h6>
+                            <small class="text-muted">{{ t.designation }}</small>
+                        </div>
+                        <div class="ms-auto">
+                            {% for i in t.get_star_range %}
+                            <i class="fas fa-star text-warning small"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <i class="fas fa-quote-left text-warning opacity-50 mb-2"></i>
+                    <p class="text-muted">{{ t.message }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-star fa-3x text-muted mb-3"></i>
+                <p class="text-muted">Testimonials will appear here soon.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

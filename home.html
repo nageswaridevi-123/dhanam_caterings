@@ -1,0 +1,409 @@
+{% extends 'catering/base.html' %}
+{% load static %}
+
+{% block title %}Dhanam Catering - Premium Catering Services in Coimbatore{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-lg-8 col-xl-7 hero-content text-white" data-aos="fade-right">
+                <p class="hero-tagline"><i class="fas fa-star text-warning"></i> Premium Catering Service</p>
+                <h1 class="hero-title">Welcome to<br><span class="text-warning">Dhanam Catering</span></h1>
+                <p class="hero-subtitle">Turning every meal into a memory — authentic flavors, impeccable service and heartwarming hospitality for every occasion.</p>
+                <div class="hero-buttons mt-4">
+                    <a href="{% url 'booking' %}" class="btn btn-warning btn-lg me-3 fw-bold">
+                        <i class="fas fa-calendar-check me-2"></i>Book an Event
+                    </a>
+                    <a href="{% url 'menu' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-utensils me-2"></i>View Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-down">
+        <a href="#stats-section"><i class="fas fa-chevron-down"></i></a>
+    </div>
+</section>
+
+<!-- ===== STATS COUNTER SECTION ===== -->
+<section class="stats-section py-5" id="stats-section">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <!-- Static stats (edit in admin via SiteStat model) -->
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon text-warning"></i>
+                    <div class="counter stat-number" data-target="1000">0</div>
+                    <span class="stat-plus">+</span>
+                    <p class="stat-label">Happy Clients</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check stat-icon text-warning"></i>
+                    <div class="counter stat-number" data-target="2000">0</div>
+                    <span class="stat-plus">+</span>
+                    <p class="stat-label">Events Completed</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-award stat-icon text-warning"></i>
+                    <div class="counter stat-number" data-target="27">0</div>
+                    <span class="stat-plus">+</span>
+                    <p class="stat-label">Years Experience</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <i class="fas fa-utensils stat-icon text-warning"></i>
+                    <div class="counter stat-number" data-target="500">0</div>
+                    <span class="stat-plus">+</span>
+                    <p class="stat-label">Menu Items</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT SNIPPET / TASTE & QUALITY ===== -->
+<section class="quality-section py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="quality-image-wrap">
+                    <div class="quality-img-main">
+                        <img src="{% static 'catering/images/food-quality.jpg' %}" alt="Quality Food" class="img-fluid rounded-3 shadow" onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80'">
+                    </div>
+                    <div class="quality-badge">
+                        <i class="fas fa-award text-warning fa-2x"></i>
+                        <span>15+ Years<br>of Excellence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <p class="section-tagline"><i class="fas fa-leaf text-success me-2"></i>Why Choose Us</p>
+                <h2 class="section-title">Taste & Quality You Can <span class="text-warning">Trust</span></h2>
+                <p class="text-muted">At Dhanam Caterings, we believe every meal tells a story. From the freshest ingredients to time-honored recipes, we bring authentic Tamil Nadu flavors to your table with professional precision.</p>
+                <div class="row g-3 mt-3">
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-seedling text-success fa-lg me-2"></i>
+                            <span>Fresh Ingredients</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-fire text-danger fa-lg me-2"></i>
+                            <span>Cooked Fresh Daily</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-user-tie text-primary fa-lg me-2"></i>
+                            <span>Expert Chefs</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-shield-alt text-warning fa-lg me-2"></i>
+                            <span>Hygienic Preparation</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-clock text-info fa-lg me-2"></i>
+                            <span>On-Time Delivery</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="quality-feature">
+                            <i class="fas fa-smile text-warning fa-lg me-2"></i>
+                            <span>100% Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'about' %}" class="btn btn-warning mt-4 fw-bold px-4">
+                    <i class="fas fa-info-circle me-2"></i>Learn More About Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES PREVIEW ===== -->
+<section class="services-preview-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-concierge-bell text-warning me-2"></i>What We Offer</p>
+            <h2 class="section-title">Our <span class="text-warning">Services</span></h2>
+            <p class="text-muted mx-auto" style="max-width:500px;">From intimate celebrations to grand events, we cater to all occasions with equal dedication.</p>
+        </div>
+        <div class="row g-4">
+    {% for service in services %}
+        <div class="col-lg-4 col-md-6">
+            <div class="service-card text-center p-4 shadow-sm">
+                <div class="service-icon-wrap mb-3">
+                    <i class="fas {{ service.icon }} fa-2x text-warning"></i>
+                </div>
+                <h5 class="fw-bold">{{ service.title }}</h5>
+                <p class="text-muted small">
+                    {{ service.description|truncatewords:20 }}
+                </p>
+            </div>
+        </div>
+    {% empty %}
+        <!-- Default services if none in DB -->
+        {% for item in default_services %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card text-center p-4 shadow-sm">
+                    <div class="service-icon-wrap mb-3">
+                        <i class="fas fa-concierge-bell fa-2x text-warning"></i>
+                    </div>
+                    <h5 class="fw-bold">{{ item|title }}</h5>
+                    <p class="text-muted small">
+                        Premium catering service tailored to your needs.
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'services' %}" class="btn btn-outline-warning btn-lg fw-bold px-5">
+                View All Services <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DATE AVAILABILITY CHECKER ===== -->
+<section class="availability-section py-5">
+    <div class="container">
+        <div class="availability-card text-center p-5">
+            <i class="fas fa-calendar-check fa-3x text-warning mb-3"></i>
+            <h2 class="text-white mb-2">Check Event Date Availability</h2>
+            <p class="text-white-50 mb-4">Planning your special event? Check if your preferred date is available instantly.</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8">
+                    <div class="input-group input-group-lg">
+                        <input type="date" id="availabilityDate" class="form-control form-control-lg"
+                               min="{{ today|date:'Y-m-d' }}">
+                        <button class="btn btn-warning fw-bold px-4" onclick="checkAvailability()">
+                            <i class="fas fa-search me-2"></i>Check
+                        </button>
+                    </div>
+                    <!-- Result message shown here -->
+                    <div id="availabilityResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED MENU PREVIEW ===== -->
+<section class="menu-preview-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-utensils text-warning me-2"></i>Our Specialties</p>
+            <h2 class="section-title">Featured <span class="text-warning">Menu</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for item in featured_menu %}
+            <div class="col-lg-4 col-md-6">
+                <div class="menu-card">
+                    {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.name }}" class="menu-card-img">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80" alt="{{ item.name }}" class="menu-card-img">
+                    {% endif %}
+                    <div class="menu-card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h6 class="fw-bold mb-1">{{ item.name }}</h6>
+                            <span class="veg-badge {% if item.is_veg %}veg{% else %}nonveg{% endif %}">
+                                {% if item.is_veg %}🟢{% else %}🔴{% endif %}
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-2">{{ item.description|truncatewords:10 }}</p>
+                        <span class="menu-category-tag">{{ item.category.name }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Menu items will appear here. <a href="{% url 'menu' %}">View Full Menu</a></p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'menu' %}" class="btn btn-warning btn-lg fw-bold px-5">
+                <i class="fas fa-utensils me-2"></i>View Full Menu
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY PREVIEW ===== -->
+<section class="gallery-preview-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-images text-warning me-2"></i>Our Work</p>
+            <h2 class="section-title">Food <span class="text-warning">Gallery</span></h2>
+        </div>
+        <div class="row g-3">
+            {% for img in featured_gallery %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="gallery-preview-item">
+                    <img src="{{ img.image.url }}" alt="{{ img.title }}" class="gallery-preview-img">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand-alt text-white fa-lg"></i>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            {% for i in "12345678"|make_list %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="gallery-preview-item placeholder-glow">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=300&q=70" alt="Gallery" class="gallery-preview-img">
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'gallery' %}" class="btn btn-outline-warning btn-lg fw-bold px-5">
+                View Full Gallery <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-quote-left text-warning me-2"></i>Client Reviews</p>
+            <h2 class="section-title">What Our Clients <span class="text-warning">Say</span></h2>
+        </div>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for testimonial in testimonials %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8 col-md-10">
+                            <div class="testimonial-card text-center p-5">
+                                {% if testimonial.photo %}
+                                <img src="{{ testimonial.photo.url }}" alt="{{ testimonial.name }}" class="testimonial-photo mb-3">
+                                {% else %}
+                                <div class="testimonial-avatar mb-3">{{ testimonial.name|first }}</div>
+                                {% endif %}
+                                <div class="star-rating mb-3">
+                                    {% for i in testimonial.get_star_range %}
+                                    <i class="fas fa-star text-warning"></i>
+                                    {% endfor %}
+                                    {% for i in testimonial.get_empty_star_range %}
+                                    <i class="far fa-star text-muted"></i>
+                                    {% endfor %}
+                                </div>
+                                <blockquote class="testimonial-text">"{{ testimonial.message }}"</blockquote>
+                                <h6 class="fw-bold mb-1 mt-3">{{ testimonial.name }}</h6>
+                                <small class="text-muted">{{ testimonial.designation }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="carousel-item active">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card text-center p-5">
+                                <div class="testimonial-avatar mb-3">R</div>
+                                <div class="star-rating mb-3">
+                                    <i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                                <blockquote class="testimonial-text">"Dhanam Caterings made our wedding day truly special. The food was absolutely amazing!"</blockquote>
+                                <h6 class="fw-bold mb-1 mt-3">Ramya & Karthik</h6>
+                                <small class="text-muted">Wedding – Chennai</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <i class="fas fa-chevron-left text-warning fa-xl"></i>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <i class="fas fa-chevron-right text-warning fa-xl"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-card text-center p-5">
+            <h2 class="text-white fw-bold mb-3">Ready to Make Your Event Unforgettable?</h2>
+            <p class="text-white-50 mb-4">Contact us today to plan your perfect catering experience.</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="{% url 'booking' %}" class="btn btn-warning btn-lg fw-bold px-5">
+                    <i class="fas fa-calendar-check me-2"></i>Book Now
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" class="btn btn-success btn-lg fw-bold px-5">
+                    <i class="fab fa-whatsapp me-2"></i>WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Availability checker for home page
+function checkAvailability() {
+    const dateInput = document.getElementById('availabilityDate');
+    const resultDiv = document.getElementById('availabilityResult');
+    const date = dateInput.value;
+
+    if (!date) {
+        resultDiv.innerHTML = '<div class="alert alert-warning">Please select a date first.</div>';
+        return;
+    }
+
+    resultDiv.innerHTML = '<div class="spinner-border text-warning" role="status"><span class="visually-hidden">Checking...</span></div>';
+
+    fetch(`/check-availability/?date=${date}`)
+        .then(r => r.json())
+        .then(data => {
+            if (data.available) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-success fw-bold">${data.message}</div>
+                    <a href="${data.redirect}" class="btn btn-warning fw-bold px-4 mt-2">
+                        <i class="fas fa-calendar-plus me-2"></i>Proceed to Book
+                    </a>`;
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger fw-bold">${data.message}</div>`;
+            }
+        })
+        .catch(() => {
+            resultDiv.innerHTML = '<div class="alert alert-danger">Error checking availability. Please try again.</div>';
+        });
+}
+
+// Allow pressing Enter on date input
+document.getElementById('availabilityDate').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') checkAvailability();
+});
+</script>
+{% endblock %}

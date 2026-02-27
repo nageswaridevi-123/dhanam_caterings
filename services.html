@@ -1,0 +1,122 @@
+{% extends 'catering/base.html' %}
+{% load static %}
+{% block title %}Service - Dhanam Catering{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-overlay"></div>
+    <div class="container text-center text-white position-relative">
+        <h1 class="page-header-title">Our Services</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-warning">Home</a></li>
+                <li class="breadcrumb-item active text-white">Services</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-tagline"><i class="fas fa-concierge-bell text-warning me-2"></i>What We Do</p>
+            <h2 class="section-title">Our <span class="text-warning">Catering Services</span></h2>
+            <p class="text-muted mx-auto" style="max-width:560px;">
+                We provide end-to-end catering solutions for every occasion — bringing exceptional food, professional service, and warm hospitality.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-detail-card">
+                    {% if service.image %}
+                    <div class="service-img-wrap">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}" class="service-img">
+                    </div>
+                    {% endif %}
+                    <div class="service-detail-body p-4">
+                        <div class="service-icon-circle mb-3">
+                            <i class="fas {{ service.icon }} text-warning fa-xl"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2">{{ service.title }}</h5>
+                        <p class="text-muted small">{{ service.description }}</p>
+                        {% if service.get_features_list %}
+                        <ul class="service-features-list mt-3">
+                            {% for feature in service.get_features_list %}
+                            <li><i class="fas fa-check text-warning me-2"></i>{{ feature }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                        <a href="{% url 'booking' %}" class="btn btn-outline-warning btn-sm mt-3 fw-bold">
+                            <i class="fas fa-calendar-plus me-2"></i>Book This Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <!-- Default services if none in DB -->
+
+             {% for svc in default_services %}
+    <div class="col-lg-4 col-md-6">
+        <div class="service-detail-card">
+            <div class="service-detail-body p-4">
+                <div class="service-icon-circle mb-3">
+                    <i class="fas fa-concierge-bell text-warning fa-xl"></i>
+                </div>
+                <h5 class="fw-bold mb-2">{{ svc }}</h5>
+                <p class="text-muted small">
+                    Professional catering service with authentic flavors and excellent presentation.
+                </p>
+                <a href="{% url 'booking' %}" class="btn btn-outline-warning btn-sm mt-3 fw-bold">
+                    <i class="fas fa-calendar-plus me-2"></i>Book This Service
+                </a>
+            </div>
+        </div>
+    </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Our Services -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why <span class="text-warning">Choose Us</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6 text-center">
+                <div class="why-card p-3">
+                    <i class="fas fa-truck fa-2x text-warning mb-3"></i>
+                    <h6 class="fw-bold">On-Time Setup</h6>
+                    <p class="text-muted small">We arrive early and set up everything perfectly before your guests arrive.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="why-card p-3">
+                    <i class="fas fa-leaf fa-2x text-success mb-3"></i>
+                    <h6 class="fw-bold">Fresh Ingredients</h6>
+                    <p class="text-muted small">Only the freshest locally sourced ingredients go into our dishes.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="why-card p-3">
+                    <i class="fas fa-users fa-2x text-info mb-3"></i>
+                    <h6 class="fw-bold">Experienced Team</h6>
+                    <p class="text-muted small">Our 50+ member team brings years of catering expertise to your event.</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <div class="why-card p-3">
+                    <i class="fas fa-shield-alt fa-2x text-warning mb-3"></i>
+                    <h6 class="fw-bold">100% Hygienic</h6>
+                    <p class="text-muted small">We strictly follow FSSAI food safety guidelines at all times.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
